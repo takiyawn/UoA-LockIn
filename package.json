@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "verify": "expo export --platform ios --platform android --max-workers 2 --output-dir dist/verify",
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",

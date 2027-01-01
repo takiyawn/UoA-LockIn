@@ -1,10 +1,10 @@
 import { useState, useCallback } from 'react';
 import { View, Text, FlatList, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { supabase } from './supabase';
-import { useTheme } from './ThemeContext';
-import Skeleton from './Skeleton';
-import { FONTS } from './fonts';
+import { supabase } from '../services/supabase';
+import { useTheme } from '../contexts/ThemeContext';
+import Skeleton from '../components/Skeleton';
+import { FONTS } from '../utils/fonts';
 
 const NOISE_LEVELS = ['Any', 'Silent', 'Quiet', 'Moderate', 'Loud'];
 

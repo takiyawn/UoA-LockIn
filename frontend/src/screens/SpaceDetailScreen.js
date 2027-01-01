@@ -1,54 +1,11 @@
-import { useEffect, useState, useCallback } from 'react';
-import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Text, View, StyleSheet, TouchableOpacity, ActivityIndicator, TextInput, Button, ScrollView } from 'react-native';
-import { WebView } from 'react-native-webview';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as SplashScreen from 'expo-splash-screen';
-import { useFonts } from 'expo-font';
-import { SpaceGrotesk_500Medium, SpaceGrotesk_600SemiBold, SpaceGrotesk_700Bold } from '@expo-google-fonts/space-grotesk';
-import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
-import { supabase } from './supabase';
-import * as Haptics from 'expo-haptics';
-import { AuthProvider, useAuth } from './AuthContext';
-import { ThemeProvider, useTheme } from './ThemeContext';
-import ErrorBoundary from './ErrorBoundary';
-import LoginScreen from './LoginScreen';
-import TimerScreen from './TimerScreen';
-import SpacesListScreen from './SpacesListScreen';
-import { Ionicons } from '@expo/vector-icons';
-import HomeScreen from './HomeScreen';
-import * as Sentry from '@sentry/react-native';
-import { FONTS } from './fonts';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '../contexts/ThemeContext';
+import { supabase } from '../services/supabase';
+import { FONTS } from '../utils/fonts';
+import { getFavourites, toggleFavourite } from '../services/favourites';
 
-SplashScreen.preventAutoHideAsync().catch(() => {});
-
-Sentry.init({
-  dsn: 'https://5f53b3cb7822b0eb990e90bfd3389df7@o4511702163062784.ingest.us.sentry.io/4511702163259392',
-  sendDefaultPii: true,
-  enableLogs: false,
-});
-
-const Tab = createBottomTabNavigator();
-const Stack = createNativeStackNavigator();
-
-export async function getFavourites() {
-  const json = await AsyncStorage.getItem('favourites');
-  return json ? JSON.parse(json) : [];
-}
-
-export async function toggleFavourite(space) {
-  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-  const favs = await getFavourites();
-  const exists = favs.find((f) => f.id === space.id);
-  const updated = exists ? favs.filter((f) => f.id !== space.id) : [...favs, space];
-  await AsyncStorage.setItem('favourites', JSON.stringify(updated));
-  return !exists;
-}
-
-function SpaceDetailScreen({ route, navigation }) {
+export default function SpaceDetailScreen({ route, navigation }) {
   const { theme } = useTheme();
   const { space } = route.params;
   const [reviews, setReviews] = useState([]);
@@ -220,111 +177,6 @@ function SpaceDetailScreen({ route, navigation }) {
   );
 }
 
-function SpacesScreen() {
-  return (
-    <Stack.Navigator>
-      <Stack.Screen name="SpacesList" options={{ title: 'Study Spaces' }}>
-        {(props) => (
-          <SpacesListScreen
-            {...props}
-            getFavourites={getFavourites}
-            toggleFavourite={toggleFavourite}
-          />
-        )}
-      </Stack.Screen>
-      <Stack.Screen name="SpaceDetail" component={SpaceDetailScreen} options={({ route }) => ({ title: route.params.space.name })} />
-    </Stack.Navigator>
-  );
-}
-
-function MapScreen() {
-  return (
-    <SafeAreaView style={{ flex: 1 }} edges={['top']}>
-      <WebView
-        source={{ uri: 'https://maps.auckland.ac.nz' }}
-        style={{ flex: 1 }}
-        startInLoadingState
-        renderLoading={() => (
-          <View style={styles.center}>
-            <ActivityIndicator />
-          </View>
-        )}
-      />
-    </SafeAreaView>
-  );
-}
-
-function MainApp() {
-  const { session, loading } = useAuth();
-  const { theme } = useTheme();
-
-  if (loading) return <View style={[styles.center, { backgroundColor: theme.bg }]}><ActivityIndicator color={theme.accent} /></View>;
-  if (!session) return <LoginScreen />;
-
-  const navTheme = {
-    ...(theme.dark ? DarkTheme : DefaultTheme),
-    colors: { ...(theme.dark ? DarkTheme.colors : DefaultTheme.colors), primary: theme.accent, background: theme.bg, card: theme.card, border: theme.border, text: theme.text },
-  };
-
-  return (
-    <NavigationContainer theme={navTheme}>
-      <Tab.Navigator
-        screenOptions={({ route }) => ({
-          tabBarStyle: { backgroundColor: theme.tabBar, borderTopColor: theme.border },
-          tabBarActiveTintColor: theme.accent,
-          tabBarInactiveTintColor: theme.sub,
-          tabBarIcon: ({ focused, color, size }) => {
-            const icons = {
-              Map: focused ? 'map' : 'map-outline',
-              Spaces: focused ? 'business' : 'business-outline',
-              Home: focused ? 'home' : 'home-outline',
-              Timer: focused ? 'timer' : 'timer-outline',
-            };
-            return <Ionicons name={icons[route.name]} size={size} color={color} />;
-          },
-        })}
-      >
-        <Tab.Screen name="Map" component={MapScreen} options={{ headerShown: false }} />
-        <Tab.Screen name="Spaces" component={SpacesScreen} options={{ headerShown: false }} />
-        <Tab.Screen name="Home" options={{ headerShown: false }}>
-          {(props) => <HomeScreen {...props} />}
-        </Tab.Screen>
-        <Tab.Screen name="Timer" component={TimerScreen} options={{ headerShown: true }} />
-      </Tab.Navigator>
-    </NavigationContainer>
-  );
-}
-
-export default Sentry.wrap(function App() {
-  const [fontsLoaded] = useFonts({
-    SpaceGrotesk_500Medium,
-    SpaceGrotesk_600SemiBold,
-    SpaceGrotesk_700Bold,
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_600SemiBold,
-    Inter_700Bold,
-  });
-
-  const onLayout = useCallback(() => {
-    if (fontsLoaded) SplashScreen.hideAsync().catch(() => {});
-  }, [fontsLoaded]);
-
-  if (!fontsLoaded) return null;
-
-  return (
-    <ErrorBoundary>
-      <ThemeProvider>
-        <AuthProvider>
-          <View style={{ flex: 1 }} onLayout={onLayout}>
-            <MainApp />
-          </View>
-        </AuthProvider>
-      </ThemeProvider>
-    </ErrorBoundary>
-  );
-});
-
 const styles = StyleSheet.create({
   detail: { padding: 16 },
   reviewCard: { borderRadius: 14, padding: 16, marginBottom: 12, shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 8, elevation: 2 },
@@ -337,5 +189,4 @@ const styles = StyleSheet.create({
   reviewRating: { fontSize: 16, marginBottom: 4 },
   reviewComment: { fontSize: 14, marginBottom: 4 },
   reviewDate: { fontSize: 12 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });

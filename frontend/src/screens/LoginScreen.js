@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert, ActivityIndicator } from 'react-native';
-import { useAuth } from './AuthContext';
-import { useTheme } from './ThemeContext';
-import GClockMark from './GClockMark';
-import { FONTS } from './fonts';
+import { useAuth } from '../contexts/AuthContext';
+import { useTheme } from '../contexts/ThemeContext';
+import GClockMark from '../components/GClockMark';
+import { FONTS } from '../utils/fonts';
 
 export default function LoginScreen() {
   const { signInWithGoogle } = useAuth();

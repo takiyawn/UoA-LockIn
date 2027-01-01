@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert, TextInput, ScrollView } from 'react-native';
-import { supabase } from './supabase';
+import { supabase } from '../services/supabase';
 import * as Haptics from 'expo-haptics';
-import { useAuth } from './AuthContext';
-import { useTheme } from './ThemeContext';
-import ProgressRing from './ProgressRing';
-import { FONTS } from './fonts';
+import { useAuth } from '../contexts/AuthContext';
+import { useTheme } from '../contexts/ThemeContext';
+import ProgressRing from '../components/ProgressRing';
+import { FONTS } from '../utils/fonts';
 
 const PERIODS = ['Weekly', 'Monthly', 'Yearly', 'All Time'];
 const MEDALS = ['🥇', '🥈', '🥉'];

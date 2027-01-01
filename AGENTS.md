@@ -41,8 +41,8 @@ Use a dated heading with agent and task below the worklog marker. Include Done, 
 
 ## UoA-LockIn
 
-- Keep JavaScript modules at the repository root. Expo SDK 54 uses React 19.1 and React Native 0.81.5. Follow existing imports and functional components.
-- Follow React Navigation 6 in App.js. Preserve the session gate, tab and stack route names and route parameters. Use useAuth() and the shared supabase.js client. Keep the Google OAuth redirect scheme in sync with app.json.
+- Keep Expo tooling and index.js at the repository root. Application code lives in frontend/src. Read frontend/AGENTS.md for module boundaries. Expo SDK 54 uses React 19.1 and React Native 0.81.5. Follow existing imports and functional components.
+- Follow React Navigation 6 in navigation/AppNavigator.js. Preserve the session gate, tab and stack route names and route parameters. Use useAuth() and the shared supabase.js client. Keep the Google OAuth redirect scheme in sync with app.json.
 - Use useTheme() tokens, React Native StyleSheet and FONTS from fonts.js. Check both themes and safe areas when changing layouts.
-- Use npm ci for a clean install and npm start for Metro. Use npm run ios or npm run android for local native builds when appropriate. There are no test, lint or typecheck scripts. Check affected flows on a device when possible and distinguish bundling from runtime verification.
+- Use npm ci for a clean install and npm start for Metro. Use npm run ios or npm run android for local native builds when appropriate. Run npm run verify from the root to export both native bundles into ignored dist/verify. There are no unit test, lint or typecheck scripts. Check affected flows on a device when possible and distinguish bundling from runtime verification.
 - Keep generated ios/ and android/ local. Preserve package-lock.json unless changing dependencies intentionally. Do not deploy, change live Supabase data or policies, or publish builds without authorization.

@@ -1,6 +1,6 @@
 import { useRef, useEffect } from 'react';
 import { Animated, StyleSheet } from 'react-native';
-import { useTheme } from './ThemeContext';
+import { useTheme } from '../contexts/ThemeContext';
 
 export default function Skeleton({ width = '100%', height, borderRadius = 8, style }) {
   const { theme } = useTheme();

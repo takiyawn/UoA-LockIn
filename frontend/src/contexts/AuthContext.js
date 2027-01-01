@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import * as WebBrowser from 'expo-web-browser';
 import * as AuthSession from 'expo-auth-session';
-import { supabase } from './supabase';
+import { supabase } from '../services/supabase';
 
 WebBrowser.maybeCompleteAuthSession();
 

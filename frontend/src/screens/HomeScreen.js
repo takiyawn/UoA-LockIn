@@ -1,14 +1,14 @@
 import { useState, useEffect} from 'react';
 import { View, Text, StyleSheet, Dimensions, TouchableOpacity, ScrollView, Image, RefreshControl } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { supabase } from './supabase';
-import { useAuth } from './AuthContext';
-import { useTheme } from './ThemeContext';
-import ThemeSwitch from './ThemeSwitch';
-import Skeleton from './Skeleton';
-import AccountSheet from './AccountSheet';
-import { getFavourites, toggleFavourite } from './App';
-import { FONTS } from './fonts';
+import { supabase } from '../services/supabase';
+import { useAuth } from '../contexts/AuthContext';
+import { useTheme } from '../contexts/ThemeContext';
+import ThemeSwitch from '../components/ThemeSwitch';
+import Skeleton from '../components/Skeleton';
+import AccountSheet from '../components/AccountSheet';
+import { getFavourites, toggleFavourite } from '../services/favourites';
+import { FONTS } from '../utils/fonts';
 
 const PERIODS = ['Day', 'Weekly', 'Monthly', 'Yearly'];
 const screenWidth = Dimensions.get('window').width - 32;

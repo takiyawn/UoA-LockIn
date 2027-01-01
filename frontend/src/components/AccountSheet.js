@@ -1,5 +1,5 @@
 import { Modal, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useTheme } from './ThemeContext';
+import { useTheme } from '../contexts/ThemeContext';
 
 export default function AccountSheet({ visible, onClose, name, email, onSignOut }) {
   const { theme } = useTheme();

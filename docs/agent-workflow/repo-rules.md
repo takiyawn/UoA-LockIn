@@ -18,4 +18,4 @@ These rules summarize [AGENTS.md](../../AGENTS.md), the shared operating manual 
 9. Respect the project's documented authorization and release boundaries.
 10. Report verification accurately and preserve shared records and history.
 
-Read the [Expo SDK 54 documentation](https://docs.expo.dev/versions/v54.0.0/) before writing code. Preserve the root JavaScript layout and follow the app conventions in AGENTS.md.
+Read the [Expo SDK 54 documentation](https://docs.expo.dev/versions/v54.0.0/) before writing code. Keep the Expo project at the root and follow frontend/AGENTS.md for frontend/src.

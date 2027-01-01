@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react';
 import { Animated, TouchableOpacity, StyleSheet } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import { useTheme } from './ThemeContext';
+import { useTheme } from '../contexts/ThemeContext';
 
 const WIDTH = 88;
 const HEIGHT = 36;
